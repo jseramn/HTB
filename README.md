@@ -1,5 +1,7 @@
 # Hack The Box evidence
 
+[![Evidence checks](https://github.com/jseramn/HTB/actions/workflows/ci.yml/badge.svg)](https://github.com/jseramn/HTB/actions/workflows/ci.yml)
+
 Evidence of my [Hack The Box](https://www.hackthebox.com/) work: machines, challenges, Sherlocks and Academy modules.
 
 ## Structure

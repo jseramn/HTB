@@ -1,0 +1,26 @@
+name: Evidence checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate links and flag hygiene
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          readme = Path("README.md").read_text()
+          for target in re.findall(r"\]\(([^)]+)\)", readme):
+              if "://" not in target and not target.startswith("#"):
+                  assert Path(target).exists(), target
+          for page in Path(".").rglob("*.md"):
+              text = page.read_text(encoding="utf-8")
+              assert not re.search(r"(?i)(?:HTB|flag)\{[^}]+\}", text), page
+          print("Links and flag hygiene verified")
+          PY
